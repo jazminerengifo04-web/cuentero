@@ -11,11 +11,13 @@ import {
 } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
+import { useTema } from '../../context/ContextoTema';
 
 export default function Editor() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { id } = useLocalSearchParams();
+  const { oscuro } = useTema();
 
   const [modificado, setModificado] = useState(false);
 
@@ -115,7 +117,7 @@ export default function Editor() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.contenedor}
+      style={[styles.contenedor, oscuro && styles.contenedorOscuro]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <Stack.Screen
@@ -126,12 +128,15 @@ export default function Editor() {
       />
 
       <Pressable onPress={salir}>
-        <Text style={styles.volver}>← Volver</Text>
+        <Text style={[styles.volver, oscuro && styles.volverOscuro]}>
+          ← Volver
+        </Text>
       </Pressable>
 
       <TextInput
-        style={styles.titulo}
+        style={[styles.titulo, oscuro && styles.campoOscuro]}
         placeholder="Título del cuento"
+        placeholderTextColor={oscuro ? '#aaa' : '#777'}
         value={titulo}
         onChangeText={(texto) => {
           setTitulo(texto);
@@ -140,8 +145,9 @@ export default function Editor() {
       />
 
       <TextInput
-        style={styles.cuerpo}
+        style={[styles.cuerpo, oscuro && styles.campoOscuro]}
         placeholder="Había una vez, en la quebrada..."
+        placeholderTextColor={oscuro ? '#aaa' : '#777'}
         value={cuerpo}
         onChangeText={(texto) => {
           setCuerpo(texto);
@@ -152,17 +158,24 @@ export default function Editor() {
       />
 
       {/* CONTADOR DE PALABRAS - T2 */}
-      <Text style={styles.contadorPalabras}>
+      <Text
+        style={[styles.contadorPalabras, oscuro && styles.contadorPalabrasOscuro]}
+      >
         Palabras: {cuerpo.trim() ? cuerpo.trim().split(/\s+/).length : 0}
       </Text>
 
-      <Pressable style={styles.guardar} onPress={guardar}>
+      <Pressable
+        style={[styles.guardar, oscuro && styles.guardarOscuro]}
+        onPress={guardar}
+      >
         <Text style={styles.guardarTexto}>Guardar</Text>
       </Pressable>
 
       {!esNuevo && (
         <Pressable onPress={confirmarBorrado}>
-          <Text style={styles.borrar}>Borrar este cuento</Text>
+          <Text style={[styles.borrar, oscuro && styles.borrarOscuro]}>
+            Borrar este cuento
+          </Text>
         </Pressable>
       )}
     </KeyboardAvoidingView>
@@ -177,11 +190,19 @@ const styles = StyleSheet.create({
     gap: 12,
   },
 
+  contenedorOscuro: {
+    backgroundColor: '#121212',
+  },
+
   volver: {
-    color: '#1b4332',
+    color: '#5b2a86',
     fontSize: 16,
     fontWeight: '600',
     paddingVertical: 6,
+  },
+
+  volverOscuro: {
+    color: '#d8b8f0',
   },
 
   titulo: {
@@ -192,6 +213,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderWidth: 1,
     borderColor: '#e8e2d5',
+    color: '#222',
   },
 
   cuerpo: {
@@ -203,19 +225,34 @@ const styles = StyleSheet.create({
     padding: 12,
     borderWidth: 1,
     borderColor: '#e8e2d5',
+    color: '#222',
+  },
+
+  campoOscuro: {
+    backgroundColor: '#242127',
+    borderColor: '#4a4350',
+    color: '#f3edf7',
   },
 
   contadorPalabras: {
     fontSize: 13,
-    color: '#7a8b7f',
+    color: '#83758d',
     marginTop: -4,
   },
 
+  contadorPalabrasOscuro: {
+    color: '#c0b5c8',
+  },
+
   guardar: {
-    backgroundColor: '#1b4332',
+    backgroundColor: '#5b2a86',
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
+  },
+
+  guardarOscuro: {
+    backgroundColor: '#7541a0',
   },
 
   guardarTexto: {
@@ -227,5 +264,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#a4161a',
     paddingVertical: 10,
+  },
+
+  borrarOscuro: {
+    color: '#ff8585',
   },
 });

@@ -29,7 +29,8 @@ Aplicación móvil desarrollada con React Native y Expo para escribir, guardar, 
 ### Nivel 2
 
 - [x] T6. Búsqueda por título
-- [x] T9. Modo oscuro
+- [x] T7. Marcar favoritos
+- [x] T9. Modo oscuro con selección Sistema, Claro u Oscuro
 
 ## 📸 Capturas de pantalla
 
@@ -71,7 +72,7 @@ Permite buscar cuentos escribiendo parte de su título.
 
 ### T9 — Modo oscuro
 
-La aplicación adapta su apariencia al modo oscuro del dispositivo.
+La aplicación permite seguir el tema del dispositivo o elegir manualmente el modo claro u oscuro desde Ajustes. La preferencia se conserva al reiniciar.
 
 ![T9 - Modo oscuro](capturas/t9.jpg)
 
